@@ -118,24 +118,29 @@ export default async function Home() {
         </Link>
       </div>
 
+      {/* TenX Circle Line CTA */}
       <div className="max-w-4xl mx-auto px-4 mb-4">
-        <Link
-          href="/currency-strength-chart-analysis"
-          className="group flex items-center justify-between gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-blue-50 to-sky-50 p-4 shadow-sm transition hover:border-blue-300 hover:shadow-md dark:border-indigo-900/70 dark:from-slate-900 dark:via-indigo-950/40 dark:to-slate-900 dark:hover:border-blue-800 sm:px-5"
+        <a
+          href="https://join.tenxcircle.com/r/b9dh6clz"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative flex items-center justify-between gap-2 sm:gap-3 overflow-hidden rounded-2xl sm:rounded-full border border-indigo-200/80 dark:border-indigo-800/60 bg-gradient-to-r from-indigo-50/90 via-blue-50/50 to-indigo-50/90 dark:from-slate-900 dark:via-indigo-950/40 dark:to-slate-900 p-2 sm:p-1.5 sm:pr-4 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all duration-300 cursor-pointer block"
         >
-          <div>
-            <p className="text-sm font-extrabold text-slate-900 dark:text-white sm:text-base">
-              Explore the Forex Market Dashboard
-            </p>
-            <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300 sm:text-sm">
-              Live charts, currency pairs, and global market data in one place.
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+            <span className="inline-flex items-center gap-1 shrink-0 rounded-full bg-indigo-600 px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white shadow-sm">
+             <Zap className="h-3 w-3 fill-current animate-pulse" />
+              Elite Community
+            </span>
+            <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
+              Join TenX Circle - Connect with top traders and level up your performance
             </p>
           </div>
-          <span className="flex shrink-0 items-center gap-1 text-xs font-bold text-blue-700 transition group-hover:gap-2 dark:text-blue-300 sm:text-sm">
-            Open dashboard
-            <ArrowRight className="h-4 w-4" />
-          </span>
-        </Link>
+
+          <div className="flex items-center gap-1 shrink-0 text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors pl-1">
+            <span className="hidden md:inline">Join Now</span>
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
+        </a>
       </div>
 
       {/* Main Currency Strength Meter */}
@@ -164,6 +169,32 @@ export default async function Home() {
               className="inline-flex items-center justify-center rounded-full bg-yellow-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-yellow-300"
             >
               Start Trading
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-4xl mx-auto px-4 pb-8">
+        <div className="rounded-2xl border border-blue-400 bg-slate-950 p-6 shadow-2xl shadow-blue-500/10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-blue-300">
+                Next-Gen Trading
+              </p>
+              <h3 className="mt-2 text-2xl font-bold text-blue-200">
+                Join Ouinex Exchange
+              </h3>
+              <p className="mt-2 text-sm text-slate-300">
+                Experience institutional-grade trading with a professional-grade platform.
+              </p>
+            </div>
+            <a
+              href="https://join.ouinex.com/r/85cxqpcx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+            >
+              Get Started
             </a>
           </div>
         </div>
