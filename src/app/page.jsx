@@ -13,7 +13,7 @@ import Script from "next/script";
 import AuthorCard from "@/components/AuthorCard";
 import { getAuthor } from "@/lib/authors";
 import ExnessCTA from "@/components/ExnessCTA";
-import { ArrowRight, Zap, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Download, Zap, ArrowUpRight, Monitor } from "lucide-react";
 
 export default async function Home() {
   // Fetch recent posts
@@ -108,7 +108,30 @@ export default async function Home() {
             </div>
 
             <div className="hidden sm:flex items-center gap-1 shrink-0 text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors pl-1">
-              <span className="hidden md:inline text-[10px] lg:text-xs">Get API Key</span>
+              <span className="hidden md:inline text-[10px] lg:text-xs">
+                Get API Key
+              </span>
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+          </Link>
+          <Link
+            href="/mt5-indicator"
+            className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-3 overflow-hidden rounded-full sm:border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-600 sm:bg-gradient-to-r sm:from-emerald-50/90 sm:via-teal-50/50 sm:to-emerald-50/90 dark:sm:from-slate-900 dark:sm:via-emerald-950/40 dark:sm:to-slate-900 px-3 py-1.5 sm:p-1.5 sm:pr-4 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1"
+          >
+            <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+              <Download className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-white sm:text-emerald-600 dark:sm:text-emerald-400" />
+              <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white sm:text-slate-800 dark:sm:text-slate-200 whitespace-nowrap">
+                MT5 Tool
+              </span>
+              <p className="hidden sm:block text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
+                - Free Currency Strength Indicator
+              </p>
+            </div>
+
+            <div className="hidden sm:flex items-center gap-1 shrink-0 text-xs font-bold text-emerald-600 dark:text-emerald-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors pl-1">
+              <span className="hidden md:inline text-[10px] lg:text-xs">
+                Download
+              </span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </div>
           </Link>
@@ -131,7 +154,9 @@ export default async function Home() {
             </div>
 
             <div className="hidden sm:flex items-center gap-1 shrink-0 text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors pl-1">
-              <span className="hidden md:inline text-[10px] lg:text-xs">Join Now</span>
+              <span className="hidden md:inline text-[10px] lg:text-xs">
+                Join Now
+              </span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </div>
           </a>
@@ -194,7 +219,8 @@ export default async function Home() {
                 Join Ouinex Exchange
               </h3>
               <p className="mt-2 text-[9px] sm:text-sm leading-relaxed text-slate-400">
-                Experience institutional-grade trading with a professional-grade platform.
+                Experience institutional-grade trading with a professional-grade
+                platform.
               </p>
             </div>
             <div className="relative z-10 mt-6">
