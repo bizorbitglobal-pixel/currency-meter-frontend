@@ -1,6 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Download, Zap, Monitor, CheckCircle, ArrowRight, ShieldCheck, Code2 } from "lucide-react";
+import {
+  Download,
+  Monitor,
+  ArrowRight,
+  ShieldCheck,
+  Code2,
+  BarChart3,
+  RefreshCw,
+  Sliders,
+  Layers,
+} from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 const BASE_URL = "https://www.currencystrengthsmeters.com";
@@ -33,11 +43,11 @@ export default function MT5IndicatorPage() {
               <Monitor className="h-3.5 w-3.5" />
               MT5 Expert Service
             </div>
-            
+
             <h1 className="text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight">
               Free MT5 Live <span className="text-emerald-600">Currency Strength</span> Service
             </h1>
-            
+
             <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
               Run live currency strength scores directly on your MetaTrader 5 charts using our real-time strength feed. Measures all 8 major currencies (AUD, CAD, CHF, EUR, GBP, JPY, NZD, USD) simultaneously.
             </p>
@@ -59,7 +69,7 @@ export default function MT5IndicatorPage() {
                 <ArrowRight className="h-5 w-5" />
               </Link>
             </div>
-            
+
             <div className="flex items-center gap-6 pt-4 text-sm text-slate-500 dark:text-slate-500 font-medium">
               <div className="flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-emerald-500" />
@@ -88,6 +98,68 @@ export default function MT5IndicatorPage() {
           </div>
         </div>
 
+        {/* What You Get on Your Chart */}
+        <div className="mt-20">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+              What You Get on Your MT5 Chart
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              Once compiled and started, the service renders an instant strength overlay across your open charts.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                <BarChart3 className="h-5 w-5" />
+              </div>
+              <h3 className="font-bold text-slate-900 dark:text-white mb-2">
+                8 Major Currencies Live
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Tracks AUD, CAD, CHF, EUR, GBP, JPY, NZD, and USD on a clear 0–100 strength scale with visual bars.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                <Layers className="h-5 w-5" />
+              </div>
+              <h3 className="font-bold text-slate-900 dark:text-white mb-2">
+                Strong vs. Weak Signals
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Color-coded momentum highlights strong (&ge;70 green), neutral (31–69 gold), and weak (&le;30 red) currencies at a glance.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                <RefreshCw className="h-5 w-5" />
+              </div>
+              <h3 className="font-bold text-slate-900 dark:text-white mb-2">
+                All Open Charts Synced
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Runs as a lightweight background MT5 Service and auto-refreshes across every open chart every 60 seconds.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                <Sliders className="h-5 w-5" />
+              </div>
+              <h3 className="font-bold text-slate-900 dark:text-white mb-2">
+                Full Source &amp; Custom Inputs
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Inspect the open MQL5 code and customize refresh intervals, X/Y screen offsets, and bar colors anytime.
+              </p>
+            </div>
+          </div>
+        </div>
+
         {/* Setup Instructions */}
         <div className="mt-24 max-w-4xl mx-auto">
           <div className="text-center mb-12">
@@ -100,7 +172,7 @@ export default function MT5IndicatorPage() {
               <div className="absolute -top-4 -left-4 w-10 h-10 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-bold shadow-lg">1</div>
               <h3 className="font-bold text-lg mb-3 dark:text-white">Enable WebRequest</h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                In MT5, go to <strong>Tools &rarr; Options &rarr; Expert Advisors</strong>. Enable "Allow WebRequest for listed URL" and add:
+                In MT5, go to <strong>Tools &rarr; Options &rarr; Expert Advisors</strong>. Enable &quot;Allow WebRequest for listed URL&quot; and add:
               </p>
               <code className="block mt-4 p-2 bg-slate-50 dark:bg-slate-800 rounded text-[10px] font-mono text-emerald-600 break-all border border-slate-100 dark:border-slate-700">
                 https://currency-strength-realtime.vercel.app
@@ -130,11 +202,11 @@ export default function MT5IndicatorPage() {
           <div className="absolute top-0 right-0 p-8 opacity-10">
             <Code2 className="w-64 h-64 text-emerald-500" />
           </div>
-          
+
           <div className="relative z-10 max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">Need EA Integration?</h2>
             <p className="text-slate-400 mb-8 leading-relaxed">
-              If you're building a custom EA, automation bot, or private dashboard, our REST API provides the same high-frequency data in a simple JSON format.
+              If you&apos;re building a custom EA, automation bot, or private dashboard, our REST API provides the same high-frequency data in a simple JSON format.
             </p>
             <Link
               href="/forex-api"

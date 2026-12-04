@@ -90,79 +90,74 @@ export default async function Home() {
       <H1Header />
 
       {/* Combined CTA Banners */}
-      <div className="max-w-4xl mx-auto px-4 mt-0 mb-4">
-        <div className="flex items-center justify-center sm:justify-start gap-3 sm:gap-4">
-          {/* Interactive Live API Banner Link */}
-          <Link
-            href="/forex-api"
-            className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-3 overflow-hidden rounded-full sm:border border-blue-200/80 dark:border-blue-800/60 bg-blue-600 sm:bg-gradient-to-r sm:from-blue-50/90 sm:via-indigo-50/50 sm:to-blue-50/90 dark:sm:from-slate-900 dark:sm:via-blue-950/40 dark:sm:to-slate-900 px-3 py-1.5 sm:p-1.5 sm:pr-4 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1"
-          >
-            <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-              <Zap className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-white sm:text-blue-600 dark:sm:text-blue-400 fill-current animate-pulse" />
-              <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white sm:text-slate-800 dark:sm:text-slate-200 whitespace-nowrap">
-                Live API
-              </span>
-              <p className="hidden sm:block text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
-                - Real-Time Currency Strength API
-              </p>
-            </div>
+    <div className="max-w-6xl mx-auto px-4 mt-0 mb-4">
+      <div className="flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3">
+        {/* Interactive Live API Banner Link */}
+        <Link
+          href="/forex-api"
+          className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-2 overflow-hidden rounded-full sm:border border-blue-200/80 dark:border-blue-800/60 bg-blue-600 sm:bg-gradient-to-r sm:from-blue-50/90 sm:via-indigo-50/50 sm:to-blue-50/90 dark:sm:from-slate-900 dark:sm:via-blue-950/40 dark:sm:to-slate-900 px-3 py-1.5 sm:px-3 sm:py-1.5 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1 min-w-0"
+        >
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <Zap className="h-3.5 w-3.5 sm:h-3.5 sm:w-3.5 shrink-0 text-white sm:text-blue-600 dark:sm:text-blue-400 fill-current animate-pulse" />
+            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white sm:text-slate-800 dark:sm:text-slate-200 whitespace-nowrap shrink-0">
+              Live API
+            </span>
+            <p className="hidden sm:block text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
+              - Real-Time Strength API
+            </p>
+          </div>
 
-            <div className="hidden sm:flex items-center gap-1 shrink-0 text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors pl-1">
-              <span className="hidden md:inline text-[10px] lg:text-xs">
-                Get API Key
-              </span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </div>
-          </Link>
-          <Link
-            href="/mt5-indicator"
-            className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-3 overflow-hidden rounded-full sm:border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-600 sm:bg-gradient-to-r sm:from-emerald-50/90 sm:via-teal-50/50 sm:to-emerald-50/90 dark:sm:from-slate-900 dark:sm:via-emerald-950/40 dark:sm:to-slate-900 px-3 py-1.5 sm:p-1.5 sm:pr-4 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1"
-          >
-            <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-              <Download className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-white sm:text-emerald-600 dark:sm:text-emerald-400" />
-              <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white sm:text-slate-800 dark:sm:text-slate-200 whitespace-nowrap">
-                MT5 Tool
-              </span>
-              <p className="hidden sm:block text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
-                - Free Currency Strength Indicator
-              </p>
-            </div>
+          <div className="hidden sm:flex items-center gap-0.5 shrink-0 text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors pl-1">
+            <span className="hidden md:inline text-[11px] whitespace-nowrap">Get Key</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
+        </Link>
 
-            <div className="hidden sm:flex items-center gap-1 shrink-0 text-xs font-bold text-emerald-600 dark:text-emerald-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors pl-1">
-              <span className="hidden md:inline text-[10px] lg:text-xs">
-                Download
-              </span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </div>
-          </Link>
+        {/* MT5 Indicator Link */}
+        <Link
+          href="/mt5-indicator"
+          className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-2 overflow-hidden rounded-full sm:border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-600 sm:bg-gradient-to-r sm:from-emerald-50/90 sm:via-teal-50/50 sm:to-emerald-50/90 dark:sm:from-slate-900 dark:sm:via-emerald-950/40 dark:sm:to-slate-900 px-3 py-1.5 sm:px-3 sm:py-1.5 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1 min-w-0"
+        >
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <Download className="h-3.5 w-3.5 sm:h-3.5 sm:w-3.5 shrink-0 text-white sm:text-emerald-600 dark:sm:text-emerald-400" />
+            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white sm:text-slate-800 dark:sm:text-slate-200 whitespace-nowrap shrink-0">
+              MT5 Tool
+            </span>
+            <p className="hidden sm:block text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
+              - Free MT5 Indicator
+            </p>
+          </div>
 
-          {/* TenX Circle Line CTA */}
-          <a
-            href="https://join.tenxcircle.com/r/b9dh6clz"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-3 overflow-hidden rounded-full sm:border border-indigo-200/80 dark:border-indigo-800/60 bg-indigo-600 sm:bg-gradient-to-r sm:from-indigo-50/90 sm:via-blue-50/50 sm:to-indigo-50/90 dark:sm:from-slate-900 dark:sm:via-indigo-950/40 dark:sm:to-slate-900 px-3 py-1.5 sm:p-1.5 sm:pr-4 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1"
-          >
-            <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-              <Zap className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-white sm:text-indigo-600 dark:sm:text-indigo-400 fill-current animate-pulse" />
-              <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white sm:text-slate-800 dark:sm:text-slate-200 whitespace-nowrap">
-                Elite
-              </span>
-              <p className="hidden sm:block text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
-                - Join TenX Circle Community
-              </p>
-            </div>
+          <div className="hidden sm:flex items-center gap-0.5 shrink-0 text-xs font-bold text-emerald-600 dark:text-emerald-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors pl-1">
+            <span className="hidden md:inline text-[11px] whitespace-nowrap">Download</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
+        </Link>
 
-            <div className="hidden sm:flex items-center gap-1 shrink-0 text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors pl-1">
-              <span className="hidden md:inline text-[10px] lg:text-xs">
-                Join Now
-              </span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </div>
-          </a>
-        </div>
+        {/* TenX Circle Line CTA */}
+        <a
+          href="https://join.tenxcircle.com/r/b9dh6clz"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-2 overflow-hidden rounded-full sm:border border-indigo-200/80 dark:border-indigo-800/60 bg-indigo-600 sm:bg-gradient-to-r sm:from-indigo-50/90 sm:via-blue-50/50 sm:to-indigo-50/90 dark:sm:from-slate-900 dark:sm:via-indigo-950/40 dark:sm:to-slate-900 px-3 py-1.5 sm:px-3 sm:py-1.5 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1 min-w-0"
+        >
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <Zap className="h-3.5 w-3.5 sm:h-3.5 sm:w-3.5 shrink-0 text-white sm:text-indigo-600 dark:sm:text-indigo-400 fill-current animate-pulse" />
+            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white sm:text-slate-800 dark:sm:text-slate-200 whitespace-nowrap shrink-0">
+              Elite
+            </span>
+            <p className="hidden sm:block text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
+              - Join TenX Circle Community
+            </p>
+          </div>
+
+          <div className="hidden sm:flex items-center gap-0.5 shrink-0 text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors pl-1">
+            <span className="hidden md:inline text-[11px] whitespace-nowrap">Join</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
+        </a>
       </div>
-
+    </div>
       {/* Main Currency Strength Meter */}
       <div className="max-w-6xl mx-auto w-full px-4 pt-1 pb-4 sm:py-6">
         <CurrencyList />
