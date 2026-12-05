@@ -90,7 +90,7 @@ export default async function Home() {
       <H1Header />
 
       {/* Combined CTA Banners */}
-    <div className="max-w-6xl mx-auto px-4 mt-0 mb-4">
+    <div className="max-w-4xl mx-auto px-4 mt-0 mb-4">
       <div className="flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3">
         {/* Interactive Live API Banner Link */}
         <Link
@@ -114,7 +114,7 @@ export default async function Home() {
         </Link>
 
         {/* MT5 Indicator Link */}
-        <Link
+        {/* <Link
           href="/mt5-indicator"
           className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-2 overflow-hidden rounded-full sm:border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-600 sm:bg-gradient-to-r sm:from-emerald-50/90 sm:via-teal-50/50 sm:to-emerald-50/90 dark:sm:from-slate-900 dark:sm:via-emerald-950/40 dark:sm:to-slate-900 px-3 py-1.5 sm:px-3 sm:py-1.5 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1 min-w-0"
         >
@@ -132,7 +132,7 @@ export default async function Home() {
             <span className="hidden md:inline text-[11px] whitespace-nowrap">Download</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
-        </Link>
+        </Link> */}
 
         {/* TenX Circle Line CTA */}
         <a
