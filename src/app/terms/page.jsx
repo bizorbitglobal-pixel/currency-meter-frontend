@@ -20,10 +20,10 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <div className="font-sans max-w-4xl mx-auto px-4 py-10 space-y-10">
-      <h1 className="text-3xl font-bold mb-6">Terms & Conditions</h1>
       <div className="mb-6">
         <Breadcrumbs />
       </div>
+      <h1 className="text-3xl font-bold mb-6">Terms & Conditions</h1>
       <AddSlot />
 
       <section>
