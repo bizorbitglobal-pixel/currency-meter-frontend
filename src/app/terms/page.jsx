@@ -23,7 +23,7 @@ export default function TermsPage() {
       <div className="mb-6">
         <Breadcrumbs />
       </div>
-      <h1 className="text-3xl font-bold mb-6">Terms & Conditions</h1>
+      <h1 className="text-3xl font-bold mb-6 text-center">Terms & Conditions</h1>
       <AddSlot />
 
       <section>
