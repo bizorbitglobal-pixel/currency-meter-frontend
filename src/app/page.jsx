@@ -1,5 +1,5 @@
 import H1Header from "@/components/H1Header";
-import CurrencyList from "@/components/CurrencyList";
+import LiveMeterAndSetups from "@/components/LiveMeterAndSetups";
 import Section from "@/components/Section";
 import Faqs from "@/components/Faqs";
 import AddSlot from "@/components/AddSlot";
@@ -53,7 +53,7 @@ export default async function Home() {
         name: "How does a Currency Strength Meter work?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The Currency Strength Meter analyzes real-time price movements across all 28 major and minor forex pairs simultaneously. The algorithm calculates the performance of each individual currency by examining how it behaves against every other major currency it trades with. Results are presented on a visual scale from 0-10, allowing traders to instantly see which currencies are strongest, weakest, and neutral in the current market environment.",
+          text: "The Currency Strength Meter analyzes real-time price movements across all 28 major and minor forex pairs simultaneously. The algorithm calculates the performance of each individual currency by examining how it behaves against every other major currency it trades with. Results are presented on a visual scale, allowing traders to instantly see which currencies are strongest, weakest, and neutral in the current market environment.",
         },
       },
       {
@@ -61,7 +61,7 @@ export default async function Home() {
         name: "Which currency is the strongest today?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The strongest currency changes throughout the day depending on market movements and economic data. You can view live, real-time updates directly in our Currency Strength Meter tool, which updates every few seconds to reflect the latest market conditions.",
+          text: "The strongest currency changes throughout the day depending on market movements and economic data. You can view live, real-time updates directly in our Currency Strength Meter tool, which updates continuously to reflect the latest market conditions.",
         },
       },
       {
@@ -69,7 +69,7 @@ export default async function Home() {
         name: "Can I use the Currency Strength Meter for free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes! Our Currency Strength Meter is completely free to use for all traders, with no hidden fees, subscriptions, or premium tiers required. The real-time data updates continuously every few seconds, providing you with institutional-grade trading insights at no cost.",
+          text: "Yes! Our live web Currency Strength Meter is free to use for traders, and we also offer developer REST API plans starting at $10/month (with a free 100-request trial) for automated EAs, bots, and custom dashboards.",
         },
       },
       {
@@ -84,87 +84,64 @@ export default async function Home() {
   };
 
   return (
-    // Updated padding-top (pt-32 sm:pt-36) to give clean spacing below the dual header bar
     <main className="relative min-h-screen bg-gray-50 dark:bg-gray-900 pt-8 sm:pt-12">
       {/* H1 Heading */}
       <H1Header />
 
       {/* Combined CTA Banners */}
-    <div className="max-w-4xl mx-auto px-4 mt-0 mb-4">
-      <div className="flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3">
-        {/* Interactive Live API Banner Link */}
-        <Link
-          href="/forex-api"
-          className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-2 overflow-hidden rounded-full sm:border border-blue-200/80 dark:border-blue-800/60 bg-blue-600 sm:bg-gradient-to-r sm:from-blue-50/90 sm:via-indigo-50/50 sm:to-blue-50/90 dark:sm:from-slate-900 dark:sm:via-blue-950/40 dark:sm:to-slate-900 px-3 py-1.5 sm:px-3 sm:py-1.5 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1 min-w-0"
-        >
-          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <Zap className="h-3.5 w-3.5 sm:h-3.5 sm:w-3.5 shrink-0 text-white sm:text-blue-600 dark:sm:text-blue-400 fill-current animate-pulse" />
-            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white sm:text-slate-800 dark:sm:text-slate-200 whitespace-nowrap shrink-0">
-              Live API
-            </span>
-            <p className="hidden sm:block text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
-              - Real-Time Strength API
-            </p>
-          </div>
+     <div className="max-w-4xl mx-auto px-4 mt-0 mb-4">
+        <div className="flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3">
+          {/* Interactive Live API Banner Link */}
+          <Link
+            href="/forex-api"
+            className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-2 overflow-hidden rounded-full bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 sm:px-4 sm:py-2 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1 min-w-0"
+          >
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <Zap className="h-3.5 w-3.5 shrink-0 text-white fill-current animate-pulse" />
+              <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white whitespace-nowrap shrink-0">
+                Live API
+              </span>
+              <p className="hidden sm:block text-xs font-semibold text-white/95 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
+                - Real-Time Strength API
+              </p>
+            </div>
 
-          <div className="hidden sm:flex items-center gap-0.5 shrink-0 text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors pl-1">
-            <span className="hidden md:inline text-[11px] whitespace-nowrap">Get Key</span>
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </div>
-        </Link>
+            <div className="hidden sm:flex items-center gap-0.5 shrink-0 text-xs font-bold text-white transition-colors pl-1">
+              <span className="hidden md:inline text-[11px] whitespace-nowrap">Get Key</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+          </Link>
 
-        {/* MT5 Indicator Link */}
-        {/* <Link
-          href="/mt5-indicator"
-          className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-2 overflow-hidden rounded-full sm:border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-600 sm:bg-gradient-to-r sm:from-emerald-50/90 sm:via-teal-50/50 sm:to-emerald-50/90 dark:sm:from-slate-900 dark:sm:via-emerald-950/40 dark:sm:to-slate-900 px-3 py-1.5 sm:px-3 sm:py-1.5 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1 min-w-0"
-        >
-          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <Download className="h-3.5 w-3.5 sm:h-3.5 sm:w-3.5 shrink-0 text-white sm:text-emerald-600 dark:sm:text-emerald-400" />
-            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white sm:text-slate-800 dark:sm:text-slate-200 whitespace-nowrap shrink-0">
-              MT5 Tool
-            </span>
-            <p className="hidden sm:block text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
-              - Free MT5 Indicator
-            </p>
-          </div>
+          {/* TenX Circle Line CTA */}
+          <a
+            href="https://join.tenxcircle.com/r/b9dh6clz"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-2 overflow-hidden rounded-full bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 sm:px-4 sm:py-2 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1 min-w-0"
+          >
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <Zap className="h-3.5 w-3.5 shrink-0 text-white fill-current animate-pulse" />
+              <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white whitespace-nowrap shrink-0">
+                Elite
+              </span>
+              <p className="hidden sm:block text-xs font-semibold text-white/95 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
+                - Join TenX Circle Community
+              </p>
+            </div>
 
-          <div className="hidden sm:flex items-center gap-0.5 shrink-0 text-xs font-bold text-emerald-600 dark:text-emerald-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors pl-1">
-            <span className="hidden md:inline text-[11px] whitespace-nowrap">Download</span>
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </div>
-        </Link> */}
-
-        {/* TenX Circle Line CTA */}
-        <a
-          href="https://join.tenxcircle.com/r/b9dh6clz"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative flex items-center justify-center sm:justify-between gap-1.5 sm:gap-2 overflow-hidden rounded-full sm:border border-indigo-200/80 dark:border-indigo-800/60 bg-indigo-600 sm:bg-gradient-to-r sm:from-indigo-50/90 sm:via-blue-50/50 sm:to-indigo-50/90 dark:sm:from-slate-900 dark:sm:via-indigo-950/40 dark:sm:to-slate-900 px-3 py-1.5 sm:px-3 sm:py-1.5 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer sm:flex-1 min-w-0"
-        >
-          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <Zap className="h-3.5 w-3.5 sm:h-3.5 sm:w-3.5 shrink-0 text-white sm:text-indigo-600 dark:sm:text-indigo-400 fill-current animate-pulse" />
-            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white sm:text-slate-800 dark:sm:text-slate-200 whitespace-nowrap shrink-0">
-              Elite
-            </span>
-            <p className="hidden sm:block text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
-              - Join TenX Circle Community
-            </p>
-          </div>
-
-          <div className="hidden sm:flex items-center gap-0.5 shrink-0 text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors pl-1">
-            <span className="hidden md:inline text-[11px] whitespace-nowrap">Join</span>
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </div>
-        </a>
+            <div className="hidden sm:flex items-center gap-0.5 shrink-0 text-xs font-bold text-white transition-colors pl-1">
+              <span className="hidden md:inline text-[11px] whitespace-nowrap">Join</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+          </a>
+        </div>
       </div>
-    </div>
-      {/* Main Currency Strength Meter */}
-      <div className="max-w-6xl mx-auto w-full px-4 pt-1 pb-4 sm:py-6">
-        <CurrencyList />
-      </div>
+
+      {/* Main Currency Strength Meter + Dynamic Top Trade Setups Now */}
+      <LiveMeterAndSetups />
 
       {/* Trading Platforms - Combined Premium Row */}
-      <section className="max-w-4xl mx-auto px-4 pb-12">
+      <section className="max-w-6xl mx-auto px-4 pb-12">
         <div className="grid grid-cols-2 gap-3 sm:gap-6">
           {/* Exness Card */}
           <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-yellow-500/30 bg-slate-950 p-4 sm:p-8 shadow-2xl transition-all duration-300 hover:border-yellow-500/50 hover:shadow-yellow-500/10">
@@ -234,33 +211,33 @@ export default async function Home() {
       </section>
 
       {/* Introductory Section */}
-      <section className="max-w-4xl mx-auto px-4 py-8">
+      <section className="max-w-6xl mx-auto px-4 py-8">
         <div className="bg-gradient-to-r from-blue-50 to-emerald-50 dark:from-gray-800 dark:to-gray-800 p-8 rounded-2xl border border-blue-100 dark:border-gray-700">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">
             Master Forex Trading with Real-Time Currency Strength Analysis
           </h2>
           <p className="text-lg text-gray-700 dark:text-gray-300 mb-4">
-            Welcome to the Currency Strength Meter—your free, real-time tool for
+            Welcome to the Currency Strength Meter—your live, real-time tool for
             identifying the strongest and weakest forex currencies. Whether
-            you're a beginner just starting your forex journey or an experienced
-            trader looking for a professional-grade analysis tool, our meter
-            provides institutional-quality insights at no cost.
+            you&apos;re a beginner just starting your forex journey or an
+            experienced trader looking for a professional-grade analysis tool,
+            our meter provides clear market insights at a glance.
           </p>
           <p className="text-gray-700 dark:text-gray-300 mb-4">
             Instead of analyzing dozens of individual currency pairs manually,
-            our advanced algorithm calculates the relative strength of eight
-            major currencies (USD, EUR, GBP, JPY, CAD, CHF, AUD, NZD) across all
-            28 major forex pairs in real-time. This gives you a clear,
-            actionable market overview in a single glance.
+            our algorithm calculates the relative strength of eight major
+            currencies (USD, EUR, GBP, JPY, CAD, CHF, AUD, NZD) across 28
+            forex pairs in real-time. This gives you an actionable market
+            overview in a single view.
           </p>
           <div className="grid md:grid-cols-3 gap-4 mt-6">
             <div className="bg-white dark:bg-gray-700 p-4 rounded-lg">
               <p className="font-semibold text-blue-600 dark:text-blue-400 mb-2">
-                ✅ 100% Free
+                ✅ Free Web Meter + API
               </p>
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                No hidden fees, subscriptions, or premium tiers. Use our tool
-                completely free.
+                Use the live web dashboard for free, or automate via REST API
+                from $10/mo.
               </p>
             </div>
             <div className="bg-white dark:bg-gray-700 p-4 rounded-lg">
@@ -268,8 +245,8 @@ export default async function Home() {
                 ⚡ Real-Time Updates
               </p>
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                Data updated every minute to reflect the latest available market
-                conditions.
+                Live strength scores recalculated continuously to reflect current
+                market momentum.
               </p>
             </div>
             <div className="bg-white dark:bg-gray-700 p-4 rounded-lg">
@@ -290,10 +267,10 @@ export default async function Home() {
               Get Started
             </Link>
             <Link
-              href="/blog"
+              href="/forex-api"
               className="border border-blue-600 text-blue-600 dark:text-blue-400 px-6 py-2 rounded-lg font-semibold hover:bg-blue-50 dark:hover:bg-gray-700 transition"
             >
-              Learn More
+              Explore Strength API
             </Link>
           </div>
         </div>
@@ -355,12 +332,10 @@ export default async function Home() {
           a definitive strength score.
         </p>
         <p>
-          For example, if the US Dollar (USD) is rising against the Euro, Pound,
-          Yen, and Franc simultaneously, the algorithm calculates a high
-          strength rating for the USD. The results are instantly visualized on a
-          scale (usually 0 to 10), allowing you to see the strongest and weakest
-          market players at a glance, without having to manually check dozens of
-          charts.
+          For example, if a major currency is rising against other major
+          currencies simultaneously, the algorithm calculates a high strength
+          rating for it, allowing you to see the strongest and weakest market
+          players at a glance without manually checking dozens of charts.
         </p>
       </Section>
 
@@ -374,14 +349,14 @@ export default async function Home() {
         <p>
           The forex market moves around the clock, and timely information is
           essential for monitoring currency momentum. Our Currency Strength
-          Meter refreshes every minute, analyzing price movements across 28
-          major forex currency pairs to calculate the relative strength of the
-          eight major currencies.
+          Meter refreshes continuously, analyzing price movements across 28
+          forex pairs to calculate the relative strength of the eight major
+          currencies.
         </p>
         <p>
-          Whether you're trading during the London, New York, or Asian session,
-          you'll always have an up-to-date view of currency strength to help
-          identify strong and weak currencies in the market.
+          Whether you&apos;re trading during the London, New York, or Asian
+          session, you&apos;ll always have an up-to-date view of currency
+          strength to help identify strong and weak currencies in the market.
         </p>
       </Section>
 
@@ -398,17 +373,16 @@ export default async function Home() {
         </p>
         <ul className="list-disc pl-5 mt-2 space-y-1">
           <li>
-            <strong>Trend Trading:</strong> If GBP is strong (8/10) and JPY is
-            weak (2/10), look for buy opportunities on GBP/JPY.
+            <strong>Trend Trading:</strong> Pair the highest-scoring currency
+            with the lowest-scoring currency when momentum is clear.
           </li>
           <li>
-            <strong>Reversals:</strong> If a currency hits maximum strength
-            (10/10) after a long rally, it may be overbought and due for a
-            pullback.
+            <strong>Reversals:</strong> Watch for extreme strength readings after
+            an extended move where a pullback may form.
           </li>
           <li>
-            <strong>Short-Term Scalping:</strong> Monitor sudden, rapid changes
-            in strength on lower timeframes to catch intraday momentum spikes.
+            <strong>Short-Term Scalping:</strong> Monitor rapid shifts in
+            strength on lower timeframes during active sessions.
           </li>
         </ul>
         <p className="mt-2 text-sm italic text-gray-500">

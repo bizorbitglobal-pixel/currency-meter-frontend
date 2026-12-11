@@ -4,11 +4,20 @@ import CurrencyCard from "./CurrencyCard";
 import Button from "./Button";
 import { fetchCurrencyData } from "../api/currencyApi";
 
-export default function CurrencyList() {
+export default function CurrencyList({ onDataChange }) {
   const [currencies, setCurrencies] = useState([]);
   const [loading, setLoading] = useState(false);
   const [elapsedTime, setElapsedTime] = useState(0);
   const [marketStatus, setMarketStatus] = useState("Open");
+  const [lastUpdatedText, setLastUpdatedText] = useState("2 minutes ago");
+
+  const formatDelayedTime = (fetchedAt) => {
+    const delayed = new Date(fetchedAt.getTime() - 2 * 60 * 1000);
+    return delayed.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  };
 
   const loadData = async () => {
     setLoading(true);
@@ -20,7 +29,13 @@ export default function CurrencyList() {
 
     try {
       const data = await fetchCurrencyData();
-      setCurrencies(data);
+      const list = Array.isArray(data) ? data : [];
+      const now = new Date();
+      setCurrencies(list);
+      setLastUpdatedText(`${formatDelayedTime(now)} (2m delayed)`);
+      if (typeof onDataChange === "function") {
+        onDataChange(list, now);
+      }
     } catch (err) {
       console.error("Error fetching currencies:", err);
     } finally {
@@ -44,9 +59,9 @@ export default function CurrencyList() {
     return isOpen ? "Open" : "Closed";
   };
 
-  // Load initial data
   useEffect(() => {
     loadData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -65,6 +80,7 @@ export default function CurrencyList() {
       loadData();
     }, 60 * 1000);
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const ShimmerCard = () => (
@@ -86,7 +102,6 @@ export default function CurrencyList() {
 
   return (
     <>
-      {/* Custom shimmer animation */}
       <style jsx>{`
         @keyframes shimmer {
           0% {
@@ -104,14 +119,12 @@ export default function CurrencyList() {
 
       <div className="flex justify-center pb-4">
         <div className="bg-white shadow-lg rounded-2xl w-full max-w-6xl relative overflow-hidden">
-          {/* Top loading bar */}
           {loading && (
             <div className="absolute top-0 left-0 w-full h-1 bg-gray-200">
               <div className="h-1 bg-green-500 animate-pulse w-full" />
             </div>
           )}
 
-          {/* Header - Configured with flex-row and justify-between for left/right alignment on mobile */}
           <div className="flex flex-row items-center justify-between p-4 rounded-t-2xl bg-gray-50 border-b border-gray-200">
             <div className="text-xs sm:text-sm font-medium text-gray-700">
               <span className="text-black">Market:</span>{" "}
@@ -139,7 +152,6 @@ export default function CurrencyList() {
             </Button>
           </div>
 
-          {/* Currency Grid */}
           <div className="p-4 sm:p-8">
             {loading && currencies.length === 0 ? (
               <div className="grid grid-cols-4 sm:flex sm:flex-row sm:overflow-x-auto gap-2 sm:gap-6 justify-items-center">
@@ -161,7 +173,6 @@ export default function CurrencyList() {
                   ))}
                 </div>
 
-                {/* Legend */}
                 <div className="flex flex-wrap justify-center text-[11px] sm:text-xs font-semibold text-gray-700 sm:text-gray-600 gap-3 sm:gap-5 mt-4">
                   <div className="flex items-center gap-1.5">
                     <div className="h-2 w-2 bg-red-500 rounded-sm shadow-sm"></div>
@@ -180,8 +191,7 @@ export default function CurrencyList() {
                 </div>
 
                 <p className="mt-3 text-right text-xs text-gray-500 dark:text-gray-400">
-                  {/* this time should be 2 mins delayed from current time */}
-                  Last Updated: 60 seconds ago
+                  Last Updated: {lastUpdatedText}
                 </p>
               </>
             )}
