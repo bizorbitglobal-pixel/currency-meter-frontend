@@ -215,36 +215,39 @@ export default function LiveMeterAndSetups({ dashboardHref = "/forex-api" }) {
       </div>
 
       {/* BOTTOM FULL-WIDTH API BANNER */}
-      <div className="rounded-2xl border border-gray-200 dark:border-slate-700/70 bg-white dark:bg-gradient-to-b dark:from-[#1a222e] dark:to-[#131922] p-5 sm:p-7 text-gray-900 dark:text-slate-100 shadow-sm dark:shadow-xl transition-colors">
-        <div className="max-w-2xl space-y-2.5">
-          <h3 className="text-base sm:text-lg font-extrabold uppercase tracking-wide text-gray-900 dark:text-white">
-            FOREX CURRENCY STRENGTH API
-          </h3>
+      {/* BOTTOM FULL-WIDTH API BANNER (With Emerald-Teal-Blue Gradient Border) */}
+      <div className="rounded-2xl p-[1.5px] bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-600 shadow-sm dark:shadow-[0_0_25px_rgba(16,185,129,0.12)]">
+        <div className="rounded-[14px] bg-white dark:bg-gradient-to-b dark:from-[#1a222e] dark:to-[#131922] p-5 sm:p-7 text-gray-900 dark:text-slate-100 transition-colors">
+          <div className="max-w-2xl space-y-2.5">
+            <h3 className="text-base sm:text-lg font-extrabold uppercase tracking-wide text-gray-900 dark:text-white">
+              FOREX CURRENCY STRENGTH API
+            </h3>
 
-          <p className="text-xs sm:text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-            <span className="mr-1" aria-hidden="true">
-              ⚡
-            </span>
-            Automate this data in your MT4/MT5 EA or Telegram Bot. Get JSON
-            scores for all 8 major currencies via REST API. Free trial key
-            with 100 requests.
-          </p>
+            <p className="text-xs sm:text-sm leading-relaxed text-gray-600 dark:text-slate-300">
+              <span className="mr-1" aria-hidden="true">
+                ⚡
+              </span>
+              Automate this data in your MT4/MT5 EA or Telegram Bot. Get JSON
+              scores for all 8 major currencies via REST API. Free trial key
+              with 100 requests.
+            </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-3">
-            <Link
-              href="/forex-api"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#10b981] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:bg-[#059669]"
-            >
-              <span>Get Free API Key</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <Link
+                href="/forex-api"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#10b981] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:bg-[#059669]"
+              >
+                <span>Get Free API Key</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
 
-            <Link
-              href="/forex-api#pricing"
-              className="inline-flex items-center justify-center rounded-lg border border-gray-300 dark:border-slate-600/80 bg-gray-50 dark:bg-slate-900/40 px-4 py-2.5 text-xs sm:text-sm font-semibold text-gray-800 dark:text-slate-200 transition hover:bg-gray-100 dark:hover:border-slate-500 dark:hover:bg-slate-800/60"
-            >
-              View API Docs &amp; Pricing ($10/mo)
-            </Link>
+              <Link
+                href="/forex-api#pricing"
+                className="inline-flex items-center justify-center rounded-lg border border-gray-300 dark:border-slate-600/80 bg-gray-50 dark:bg-slate-900/40 px-4 py-2.5 text-xs sm:text-sm font-semibold text-gray-800 dark:text-slate-200 transition hover:bg-gray-100 dark:hover:border-slate-500 dark:hover:bg-slate-800/60"
+              >
+                View API Docs &amp; Pricing ($10/mo)
+              </Link>
+            </div>
           </div>
         </div>
       </div>
